@@ -1,0 +1,48 @@
+# Configuración de microfrontends
+# Puedes usar servicios planos o carpetas (folders) para agruparlos
+
+# Ejemplo con folders (recomendado para proyectos grandes):
+folders:
+  - name: InfoSocio .NET Backend
+    essential: true
+    services:
+      - name: InterfazInternaInfoSocio
+        path: ~/projects/MIS/InterfazInternaInfoSocio/src/WebAPI
+        command: dotnet run
+        essential: true
+      - name: ApiGateWayInfoSocio
+        path: ~/projects/MIS/ApiGateWayInfoSocio/src/WebAPI
+        command: dotnet run
+        essential: true
+      - name: wsinfosocios
+        path: ~/projects/MIS/wsinfosocios/src/WebApi
+        command: dotnet run --urls http://localhost:1873
+        essential: true
+      - name: ws_registro_civil
+        path: ~/projects/MIS/ws_registro_civil/ws_registro_civil
+        command: dotnet run
+        essential: false
+
+  - name: InfoSocio Node Frontends
+    essential: true
+    services:
+      - name: appwebinfosocio
+        path: ~/projects/MIS/appwebinfosocio
+        command: npm run start
+        essential: true
+      - name: appwebmegosistemas
+        path: ~/projects/MIS/appwebmegosistemas
+        command: npm run start
+        essential: false
+      - name: appwebrootconfigmegosistemas
+        path: ~/projects/MIS/appwebrootconfigmegosistemas
+        command: npm run start
+        essential: true
+
+# Ejemplo de configuración plana (funciona igual, backward compatible):
+# services:
+#   - name: appwebinfosocio
+#     path: ~/MIS/appwebinfosocio
+#     command: npm run start
+#     essential: true
+#     port: 4200
